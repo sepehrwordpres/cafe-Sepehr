@@ -1,58 +1,104 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# کافه سپهر | Cafe Sepehr
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+سیستم سفارش‌گیری هوشمند کافه با اسکن QR کد — بدون نیاز به نصب اپلیکیشن، بدون نیاز به ثبت‌نام مشتری.
 
-## About Laravel
+مشتری روی میز، کد QR رو اسکن می‌کنه، منو رو می‌بینه، سفارش می‌ده — و سفارش مستقیم توی داشبورد ادمین کافه می‌شینه.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## پیش‌نمایش
 
-## Learning Laravel
+| منوی مشتری | داشبورد ادمین |
+|---|---|
+| ![منوی مشتری](docs/screenshots/customer-menu.png) | ![داشبورد ادمین](docs/screenshots/admin-dashboard.png) |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| مدیریت محصولات | QR کد میز |
+|---|---|
+| ![مدیریت محصولات](docs/screenshots/admin-products.png) | ![QR میز](docs/screenshots/table-qr.png) |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## درباره پروژه
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**کافه سپهر** یه اپلیکیشن وب ساخته‌شده با **Laravel 13** برای مدیریت سفارش‌های داخل کافه/رستورانه. به‌جای منوی کاغذی یا صف پیشخوان، هر میز یه QR کد اختصاصی داره؛ مشتری اسکن می‌کنه، منو رو بر اساس دسته‌بندی می‌بینه، سفارشش رو ثبت می‌کنه و کادر کافه بلافاصله از پنل مدیریت می‌بینتش.
 
-## Agentic Development
+پروژه یک **معماری داده‌ی مقیاس‌شده بر اساس رستوران (restaurant-scoped)** داره — موجودیت‌های اصلی مثل `users`، `categories`، `products`، `tables` و `orders` هرکدوم از طریق `restaurant_id` به یک رستوران مشخص مرتبط می‌شن.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## امکانات
 
-```bash
-composer require laravel/boost --dev
+**سمت مشتری**
+- اسکن QR کد میز و مشاهده منو بدون نیاز به لاگین یا نصب اپ
+- نمایش منو به‌تفکیک دسته‌بندی با تصویر، توضیحات و قیمت
+- ثبت سفارش مستقیم از همون صفحه، با شناسایی خودکار میز
 
-php artisan boost:install
+**پنل مدیریت (ادمین)**
+- ورود امن با احراز هویت مبتنی بر Session
+- داشبورد لحظه‌ای سفارش‌ها به‌همراه وضعیت (در انتظار / در حال آماده‌سازی / تکمیل‌شده / لغوشده)
+- مدیریت کامل دسته‌بندی‌ها و محصولات منو (افزودن، ویرایش، حذف، آپلود تصویر)
+- فعال/غیرفعال کردن سریع موجودی هر محصول
+- مدیریت میزها و تولید/دانلود QR کد اختصاصی هر میز
+- ایزوله‌سازی کامل داده هر کافه از کافه‌های دیگر
+
+## پشته فناوری
+
+| بخش | فناوری |
+|---|---|
+| بک‌اند | Laravel 13 (PHP 8.3+) |
+| دیتابیس | SQLite (توسعه) / قابل ارتقا به MySQL |
+| فرانت‌اند | Blade + Tailwind CSS 4 |
+| ابزار بیلد | Vite |
+| احراز هویت | Laravel Auth (Session-based) |
+
+## ساختار داده
+
+```
+Restaurant (کافه)
+ ├── User (ادمین‌ها)
+ ├── Category (دسته‌بندی منو)
+ │    └── Product (محصول)
+ └── Table (میز)
+      ├── TableSession
+      └── Order
+           └── OrderItem
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+موجودیت‌های اصلی مرتبط با کافه (مثل `categories`، `products`، `tables` و `orders`) از طریق ستون `restaurant_id` به یک رستوران مشخص scope می‌شن.
 
-## Contributing
+## نصب و راه‌اندازی
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+# نصب پکیج‌های PHP
+composer install
 
-## Code of Conduct
+# نصب پکیج‌های جاوااسکریپت
+npm install
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# ساخت فایل env و کلید اپلیکیشن
+cp .env.example .env
+php artisan key:generate
 
-## Security Vulnerabilities
+# اجرای migration ها
+php artisan migrate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# (اختیاری) اجرای seeder برای دیتای تستی
+php artisan db:seed
 
-## License
+# اجرای همزمان سرور و Vite
+composer run dev
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+سپس به آدرس `http://localhost:8000` مراجعه کنید.
+
+## نقشه راه (پیشنهادی)
+
+- [ ] بروزرسانی لحظه‌ای داشبورد سفارش‌ها (WebSocket / Polling)
+- [ ] پشتیبانی از نقش‌های مختلف کاربری (مالک / کارمند)
+- [ ] گزارش‌گیری فروش و آمار محصولات پرفروش
+
+## مجوز
+
+این پروژه بر پایه فریم‌ورک متن‌باز [Laravel](https://laravel.com) ساخته شده و تحت مجوز [MIT](https://opensource.org/licenses/MIT) منتشر می‌شود.
